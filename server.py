@@ -13,8 +13,14 @@ def emo_detector():
     joy = response['joy']
     sadness = response['sadness']
     dominant_emotion = response['dominant_emotion']
-    # Return a formatted string with the sentiment label and score
-    return f"For the given statement, the system response is anger: {anger}, disgust: {disgust}, fear: {fear}, joy: {joy} and sadness: {sadness}. The dominant emotion is {dominant_emotion}"
+
+    # Check if the labelresponse is None, indicating an error or invalid input
+    if response['dominant_emotion'] is None:
+        return "Invalid input! Try again."
+
+    else:
+        # Return a formatted string with the emotions
+        return f"For the given statement, the system response is anger: {anger}, disgust: {disgust}, fear: {fear}, joy: {joy} and sadness: {sadness}. The dominant emotion is {dominant_emotion}"
 
 @app.route("/")
 def render_index_page():
